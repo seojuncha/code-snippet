@@ -13,9 +13,12 @@ About Library and Linking
   gcc -c main.c my_arithmetic.c my_compare.c
 
 2. Create a static library(.a)
-  ar crs my_math.a my_arithmetic.o my_compare.o
-  ar -t my_math.a
+  ar crs libmymath.a my_arithmetic.o my_compare.o
+  ar -t libmymath.a
 
 3. Create an executable with the static library
+  gcc main.o -L. -lmymath -o math.out
 
+4. Run it
+  ./math.out || echo $?
 */
