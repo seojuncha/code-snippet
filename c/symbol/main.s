@@ -1,4 +1,19 @@
-	.file	"main.c"
+	.file	"main2.c"
+	.text
+	.globl	global
+	.data
+	.align 4
+	.type	global, @object
+	.size	global, 4
+global:
+	.long	9
+	.local	stat_global
+	.comm	stat_global,4,4
+	.align 4
+	.type	init_stat_global, @object
+	.size	init_stat_global, 4
+init_stat_global:
+	.long	10
 	.text
 	.globl	foo
 	.type	foo, @function
@@ -29,11 +44,8 @@ main:
 	.cfi_offset 6, -16
 	movq	%rsp, %rbp
 	.cfi_def_cfa_register 6
-	subq	$16, %rsp
-	movl	$0, -4(%rbp)
-	call	foo
-	movl	$0, %eax
-	leave
+	movl	global(%rip), %eax
+	popq	%rbp
 	.cfi_def_cfa 7, 8
 	ret
 	.cfi_endproc

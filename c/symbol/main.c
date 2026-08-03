@@ -1,10 +1,18 @@
+#include "foo.h"
 
-void foo(void) {
-  return;
+int global = 9;
+
+static int stat_global;
+static int init_stat_global = 10;
+
+extern int ext_global;
+
+void boo(void) {
+        return;
 }
 
 int main(void) {
-  int a = 0;
-  foo();
-  return 0;
+        foo();
+        boo();
+        return global;
 }
