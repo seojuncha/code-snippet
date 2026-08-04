@@ -1,3 +1,7 @@
-void foo(void) {
-        return;
-}
+#ifndef FOO_H_
+#define FOO_H_
+
+void foo(void);
+
+
+#endif

@@ -1,4 +1,4 @@
-	.file	"main2.c"
+	.file	"main.c"
 	.text
 	.globl	global
 	.data
@@ -15,9 +15,9 @@ global:
 init_stat_global:
 	.long	10
 	.text
-	.globl	foo
-	.type	foo, @function
-foo:
+	.globl	boo
+	.type	boo, @function
+boo:
 .LFB0:
 	.cfi_startproc
 	endbr64
@@ -32,7 +32,7 @@ foo:
 	ret
 	.cfi_endproc
 .LFE0:
-	.size	foo, .-foo
+	.size	boo, .-boo
 	.globl	main
 	.type	main, @function
 main:
@@ -44,6 +44,8 @@ main:
 	.cfi_offset 6, -16
 	movq	%rsp, %rbp
 	.cfi_def_cfa_register 6
+	call	foo@PLT
+	call	boo
 	movl	global(%rip), %eax
 	popq	%rbp
 	.cfi_def_cfa 7, 8
